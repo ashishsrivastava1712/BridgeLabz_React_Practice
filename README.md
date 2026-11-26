@@ -1,3 +1,3 @@
-# BridgeLabz_React_Practice
+# BridgeLabz_React_Practice (Develop Branch)
 
-ReactJS learning and practice repository maintained by Ashish Srivastava.
+Development integration branch for Vite + React practice modules.
