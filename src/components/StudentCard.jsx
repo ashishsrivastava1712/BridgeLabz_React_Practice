@@ -1,17 +1,19 @@
 /*
  * Author : Ashish Srivastava
- * Date   : 26/11/2026
+ * Date   : 27/11/2026
  * Module : StudentCard
- * Logic  : Named-export functional component displaying a single student's summary.
+ * Logic  : Renders student details received via the props object.
  */
 
-export function StudentCard({ name, department, cgpa }) {
+function StudentCard(props) {
   return (
     <article>
-      <h3>{name}</h3>
-      <p>Department: {department}</p>
-      <p>CGPA: {cgpa}</p>
+      <h2>{props.name}</h2>
+      <p>Department: {props.department}</p>
+      <p>CGPA: {props.cgpa}</p>
       <hr />
     </article>
   );
 }
+
+export default StudentCard;
