@@ -2,15 +2,15 @@
  * Author : Ashish Srivastava
  * Date   : 27/11/2026
  * Module : StudentCard
- * Logic  : Renders student details received via the props object.
+ * Logic  : Displays student fields with logical OR (||) and nullish coalescing (??) fallbacks.
  */
 
-function StudentCard(props) {
+function StudentCard({ name, department, cgpa }) {
   return (
     <article>
-      <h2>{props.name}</h2>
-      <p>Department: {props.department}</p>
-      <p>CGPA: {props.cgpa}</p>
+      <h3>{name || 'Unnamed Student'}</h3>
+      <p>Department: {department || 'Unassigned'}</p>
+      <p>CGPA: {cgpa ?? 'Not Available'}</p>
       <hr />
     </article>
   );

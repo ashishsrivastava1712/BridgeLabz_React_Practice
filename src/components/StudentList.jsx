@@ -2,18 +2,35 @@
  * Author : Ashish Srivastava
  * Date   : 27/11/2026
  * Module : StudentList
- * Logic  : Passes explicit string and numeric props down to multiple StudentCard components.
+ * Logic  : Demonstrates early-return empty state handling and logical AND count display.
  */
 
 import StudentCard from './StudentCard.jsx';
 
-function StudentList() {
+function StudentList({ students = [] }) {
+  // Early return for empty state
+  if (students.length === 0) {
+    return (
+      <section>
+        <h2>No Student Records Found</h2>
+        <p>Use Restore Students to populate sample records.</p>
+      </section>
+    );
+  }
+
   return (
     <section>
-      <h1>Student Directory</h1>
-      <StudentCard name="Ashish Srivastava" department="Computer Science" cgpa={9.42} />
-      <StudentCard name="Rohan Verma" department="Information Technology" cgpa={9.15} />
-      <StudentCard name="Sneha Nair" department="Electronics" cgpa={8.94} />
+      <h2>Student Directory</h2>
+      {students.length > 0 && <p>Total Students: {students.length}</p>}
+
+      {students.map((entry) => (
+        <StudentCard
+          key={entry.id}
+          name={entry.name}
+          department={entry.department}
+          cgpa={entry.cgpa}
+        />
+      ))}
     </section>
   );
 }
