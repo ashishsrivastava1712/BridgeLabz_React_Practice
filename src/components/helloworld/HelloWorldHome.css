@@ -1,0 +1,77 @@
+/*
+ * Author : Ashish Srivastava
+ * Date   : 07/12/2026
+ * Module : HelloWorldHome Styles
+ * Logic  : Applies BridgeLabz UC7 page theme (#00539F backdrop, #FF9500 card,
+ *          bordered container, input alignment, and validation error styling).
+ */
+
+.bl-viewport {
+  min-height: 100vh;
+  background-color: #00539f;
+  padding: 28px 16px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.bl-panel {
+  max-width: 620px;
+  margin: 0 auto;
+  background-color: #ff9500;
+  padding: 0 28px 28px 28px;
+  border: 5px solid #000000;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.bl-panel h1 {
+  font-size: 44px;
+  text-align: center;
+  margin: 0;
+  padding: 22px 0;
+  color: #00539f;
+  text-shadow: 2px 2px 1px #000000;
+}
+
+.bl-brand-logo {
+  display: block;
+  margin: 0 auto 18px auto;
+  width: 36%;
+  cursor: pointer;
+  border-radius: 10px;
+  transition: transform 0.2s ease;
+}
+
+.bl-brand-logo:hover {
+  transform: scale(1.03);
+}
+
+.bl-name-field {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.bl-name-field input {
+  padding: 8px 12px;
+  font-size: 14px;
+  border: 2px solid #00539f;
+  border-radius: 4px;
+  min-width: 240px;
+  background-color: #ffffff;
+}
+
+.error-output {
+  margin-top: 6px;
+  font-size: 12px;
+  font-style: italic;
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+.bl-panel p,
+.bl-panel li {
+  font-size: 16px;
+  line-height: 1.75;
+  letter-spacing: 0.4px;
+  color: #111827;
+}
