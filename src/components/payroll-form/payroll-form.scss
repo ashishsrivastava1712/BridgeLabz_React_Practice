@@ -1,0 +1,177 @@
+/*
+ * Author : Ashish Srivastava
+ * Date   : 07/12/2026
+ * Module : PayrollForm Styles
+ * Logic  : Styles the add/edit Employee Payroll form card, field rows, validation
+ *          hints, status banners, and submit/reset/cancel action bar.
+ */
+
+.payroll-main {
+  min-height: 100vh;
+  background-color: #f4f6f8;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+  .form-container {
+    display: flex;
+    justify-content: center;
+    padding: 32px 16px;
+  }
+
+  .payroll-card {
+    width: 100%;
+    max-width: 720px;
+    background: #ffffff;
+    padding: 36px 46px;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+    border: 1px solid #e2e8f0;
+  }
+
+  .form-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #42515f;
+    margin-bottom: 24px;
+  }
+
+  .status-banner {
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 18px;
+    font-size: 14px;
+    font-weight: 600;
+
+    &.success {
+      background-color: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    &.error {
+      background-color: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+  }
+
+  .field-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 18px;
+    gap: 16px;
+  }
+
+  .field-label {
+    min-width: 150px;
+    font-size: 15px;
+    color: #42515f;
+    font-weight: 500;
+  }
+
+  .text-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #1e293b;
+  }
+
+  .notes-area {
+    min-height: 84px;
+    resize: vertical;
+  }
+
+  .avatar-picker {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .avatar-choice {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+
+  .avatar-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+  }
+
+  .choice-group {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #42515f;
+      font-size: 14px;
+      cursor: pointer;
+    }
+  }
+
+  .date-pickers {
+    display: flex;
+    gap: 12px;
+
+    select {
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      font-size: 14px;
+      color: #42515f;
+      background-color: #ffffff;
+    }
+  }
+
+  .field-error {
+    margin: -12px 0 14px 166px;
+    font-size: 12px;
+    font-style: italic;
+    color: #dc2626;
+  }
+
+  .form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 28px;
+  }
+
+  .primary-actions {
+    display: flex;
+    gap: 14px;
+  }
+
+  .action-btn {
+    font-size: 15px;
+    color: #42515f;
+    background-color: #e2e8f0;
+    border: 1px solid #94a3b8;
+    border-radius: 5px;
+    padding: 10px 26px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 500;
+
+    &:hover {
+      background-color: #cbd5e1;
+    }
+  }
+
+  .submit-btn {
+    background-color: #82a70c;
+    border-color: #82a70c;
+    color: #ffffff;
+
+    &:hover {
+      background-color: #6b8a09;
+    }
+  }
+}
