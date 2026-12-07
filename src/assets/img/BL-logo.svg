@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220" width="260" height="220" role="img" aria-label="BridgeLabz Brand Mark">
+  <rect x="4" y="4" width="252" height="212" rx="18" fill="#FFFFFF" stroke="#00539F" stroke-width="4" />
+  <circle cx="94" cy="48" r="9" fill="#F57C00" />
+  <circle cx="166" cy="38" r="11" fill="#558B2F" />
+  <path d="M52 94 Q74 64 98 94" stroke="#F57C00" stroke-width="10" fill="none" stroke-linecap="round" />
+  <path d="M90 94 Q112 72 134 94" stroke="#1565C0" stroke-width="10" fill="none" stroke-linecap="round" />
+  <path d="M126 94 Q152 60 178 94" stroke="#F9A825" stroke-width="10" fill="none" stroke-linecap="round" />
+  <path d="M170 94 Q188 70 206 76" stroke="#558B2F" stroke-width="10" fill="none" stroke-linecap="round" />
+  <text x="130" y="150" text-anchor="middle" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#0D253F">BridgeLabz</text>
+  <text x="130" y="178" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" letter-spacing="1" fill="#475569">EMPLOYABILITY DELIVERED</text>
+</svg>
