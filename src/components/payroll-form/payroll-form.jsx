@@ -1,15 +1,16 @@
 /*
  * Author : Ashish Srivastava
- * Date   : 07/12/2026
- * Module : PayrollForm (UC 2, UC 3, UC 5, UC 7)
- * Logic  : Controlled form for creating and updating Employee Payroll entries
- *          with regex/field validation, status banners, and JSON Server persistence.
+ * Date   : 08/12/2026
+ * Module : PayrollForm (UC 2, UC 3, UC 5, UC 7, UC 9)
+ * Logic  : Controlled Employee Payroll create/update form consuming normalized
+ *          EmployeeService responses for both Spring Boot and JSON Server backends.
  */
 
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import Toolbar from '../toolbar/toolbar';
 import EmployeeService from '../../services/employee-service';
+import config from '../../config/config';
 import { PROFILE_OPTIONS } from '../../assets/profile-images';
 import './payroll-form.scss';
 
@@ -52,20 +53,20 @@ const PayrollForm = () => {
   const { id } = useParams();
   const navigate = useNavigate();
 
-  // Populate existing employee fields when editing via /payroll-form/:id
+  // Loads normalized employee details when navigating to /payroll-form/:id
   useEffect(() => {
     if (!id) return;
     employeeService
       .getEmployee(id)
-      .then((response) => {
-        const record = response.data;
+      .then((record) => {
+        if (!record) return;
         const [day = '1', month = 'Jan', year = '2021'] = (record.startDate || '').split(' ');
         setPayrollData({
           ...EMPTY_FORM,
           name: record.name || '',
           profileUrl: record.profileUrl || '',
           gender: record.gender || '',
-          departMentValue: record.departMent || record.departMentValue || [],
+          departMentValue: record.departMent || [],
           salary: record.salary || '',
           day,
           month,
@@ -77,7 +78,7 @@ const PayrollForm = () => {
       .catch(() => {
         setFeedback({
           type: 'error',
-          text: 'Could not load employee record. Verify JSON Server is running on port 3001.',
+          text: `Unable to load employee details from ${config.apiMode} API (${config.baseUrl}).`,
         });
       });
   }, [id]);
@@ -97,7 +98,6 @@ const PayrollForm = () => {
     });
   };
 
-  // Validates required payroll fields before dispatching an API request
   const validatePayrollInput = () => {
     const errors = { ...DEFAULT_ERRORS };
     let invalid = false;
@@ -163,7 +163,7 @@ const PayrollForm = () => {
       console.error('Error submitting payroll form:', error);
       setFeedback({
         type: 'error',
-        text: 'Unable to save employee record. Confirm JSON Server is running (npm run server).',
+        text: `Failed to save employee to ${config.apiMode} API (${config.baseUrl}). Verify the backend is active.`,
       });
     }
   };

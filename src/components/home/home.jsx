@@ -1,9 +1,9 @@
 /*
  * Author : Ashish Srivastava
- * Date   : 07/12/2026
- * Module : Home (Employee Payroll Dashboard)
- * Logic  : Fetches employees from JSON Server, supports client-side search
- *          by name or department, and delegates edit/delete actions.
+ * Date   : 08/12/2026
+ * Module : Home (Employee Payroll Dashboard - UC 9 Integrated)
+ * Logic  : Fetches normalized employee records from the active Spring Boot or
+ *          JSON Server backend, filters by search text, and triggers edit/delete.
  */
 
 import React, { useEffect, useState } from 'react';
@@ -11,6 +11,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import Toolbar from '../toolbar/toolbar';
 import Display from '../display/display';
 import EmployeeService from '../../services/employee-service';
+import config from '../../config/config';
 import './home.scss';
 
 const employeeService = new EmployeeService();
@@ -23,20 +24,19 @@ const Home = () => {
   const [apiError, setApiError] = useState('');
   const navigate = useNavigate();
 
-  // Loads all payroll entries from the configured REST backend
+  // Fetches normalized employee list from active API backend (Spring Boot or JSON Server)
   const fetchEmployees = () => {
     setApiError('');
     employeeService
       .getAllEmployee()
-      .then((response) => {
-        const records = Array.isArray(response.data) ? response.data : [];
+      .then((records) => {
         setAllEmployees(records);
         setVisibleEmployees(records);
       })
       .catch((error) => {
         console.error('Failed to load employees:', error);
         setApiError(
-          'Unable to connect to JSON Server at http://localhost:3001/employee. Run "npm run server" to start it.'
+          `Unable to reach ${config.apiMode} API at ${config.baseUrl}. Ensure the backend server is running.`
         );
       });
   };
@@ -45,7 +45,6 @@ const Home = () => {
     fetchEmployees();
   }, []);
 
-  // Filters visible records by employee name or assigned department
   const filterEmployees = (event) => {
     const keyword = event.target.value;
     setSearchQuery(keyword);
@@ -66,18 +65,18 @@ const Home = () => {
     setVisibleEmployees(matches);
   };
 
-  // Deletes an employee record and refreshes the table
   const removeEmployee = (employeeId) => {
     employeeService
       .deleteEmployee(employeeId)
       .then(() => fetchEmployees())
       .catch((error) => {
         console.error('Failed to delete employee:', error);
-        setApiError('Unable to delete employee record. Verify the server is active.');
+        setApiError(
+          `Failed to delete employee via ${config.apiMode} API (${config.baseUrl}).`
+        );
       });
   };
 
-  // Navigates to the pre-filled PayrollForm for editing
   const navigateToEdit = (employeeId) => {
     navigate(`/payroll-form/${employeeId}`);
   };
